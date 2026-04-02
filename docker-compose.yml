@@ -1,0 +1,21 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PORT: 8080
+    ports:
+      - '8080:8080'
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    depends_on:
+      - server
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '3000:80'
+
